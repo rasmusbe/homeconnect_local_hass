@@ -45,7 +45,7 @@ def test_meatprobe_description() -> None:
     description = _meatprobe_description()
     assert description.entity == "Cooking.Oven.Option.MeatProbeTemperatureV2"
     assert description.use_raw_value
-    assert description.raw_value_off_below == 15
+    assert description.raw_value_off_below == 30
 
 
 @pytest.mark.parametrize(
@@ -67,9 +67,10 @@ def test_native_value_is_raw_value(raw_value: int | None, expected: int | None) 
     ("value", "expected_raw"),
     [
         (60, 60),
-        (15, 15),
+        (30, 30),
         (99, 99),
-        (14, 0),  # no such entry in the enumeration, 0 is Off
+        (29, 0),  # no such entry in the enumeration, 0 is Off
+        (15, 0),
         (0, 0),
     ],
 )

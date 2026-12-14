@@ -495,10 +495,12 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         generate_oven_settings,
     ],
     "number": [
-        # Target temperature of the meat probe. Gaggenau BO470112 and BS474112 report it as
-        # an enumeration (uid 5144): 0 is "Off", 15 ... 99 are "15dC" ... "99dC" and the
-        # entries from 1059 are Fahrenheit. The raw value is the temperature in degrees
-        # Celsius. The oven makes this entity available only while the probe is plugged in.
+        # Target temperature of the meat probe. The oven reports it as an enumeration
+        # (uid 5144): 0 is "Off", then "30dC" ... "99dC" on a Siemens oven (a Gaggenau oven
+        # also accepts 15 ... 29) and the entries from 1059 are Fahrenheit. The raw value is
+        # the temperature in degrees Celsius. The oven makes this entity available only
+        # while the probe is plugged in. Values below 30 are written as Off, the oven rejects
+        # the values between 0 and 30.
         HCNumberEntityDescription(
             key="number_oven_meatprobe_temperature",
             entity="Cooking.Oven.Option.MeatProbeTemperatureV2",
@@ -507,7 +509,7 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_min_value=0,
             native_max_value=99,
             use_raw_value=True,
-            raw_value_off_below=15,
+            raw_value_off_below=30,
             # Gaggenau BO470112: the oven answers "WriteRequest Busy" (516) for this setting
             # while it is switched off, also when it was not operated for a while. Writing
             # works while it is on (seen in a debug log).
